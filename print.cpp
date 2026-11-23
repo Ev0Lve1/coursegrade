@@ -10,6 +10,9 @@ using std::vector;
 #include <string>
 using std::string;
 
+#include <print>
+using std::print;
+
 // 顶层分解
 struct Grade //类型定义
 {
@@ -22,8 +25,12 @@ struct Grade //类型定义
 
 using CourseGrade = vector<Grade>; //类型别名
 
-// 第二层的未知计算
+// 第二层的分解
 void print(CourseGrade& cg)
 {
-    // todo
+    print("Course: {}\nCredit: {}\n", "software construction and implementation", 5);
+    print("name      total\n");
+    for(auto &g: cg){
+        print("{:<10}{:<.1f}\n", g.name, g.total);
+    }
 }

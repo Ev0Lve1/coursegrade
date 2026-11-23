@@ -10,6 +10,12 @@ using std::vector;
 #include <string>
 using std::string;
 
+#include <print>
+using std::print;
+
+#include <algorithm>
+using std::ranges::stable_sort;
+
 // 顶层分解
 struct Grade //类型定义
 {
@@ -22,8 +28,16 @@ struct Grade //类型定义
 
 using CourseGrade = vector<Grade>; //类型别名
 
-// 第二层的未知计算
+// 第二层的分解
+extern double score(Grade& g);
 void computeSort(CourseGrade& cg)
 {
-    // todo
+    print("Processing all student grades... \n");
+    for(auto& g: cg){
+        g.total = score(g);  //假定能够进行score(g)操作
+    }
+    stable_sort(cg, [](auto& g1, auto& g2){
+        return g1.total <= g2.total;
+    });
+    print("Processing done!\n\n");
 }
