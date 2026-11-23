@@ -19,9 +19,9 @@ struct Grade //类型定义
     vector<double> homework;
     double total;
 };
-// 第三层的未知计算
-double score(Grade& g)
+// 第三层的分解
+extern double median(vector<double> vec);
+double score(const Grade& g)
 {
-    //todo
-    return 0;
+    return 0.2 * g.midterm + 0.4 * g.final + 0.4 * median(g.homework);
 }

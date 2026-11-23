@@ -19,6 +19,7 @@ target_sources(coursegrade
         print.cpp
         readgrade.cpp
         score.cpp
+        median.cpp
         coursegrade.dat
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES

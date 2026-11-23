@@ -29,7 +29,7 @@ struct Grade //类型定义
 using CourseGrade = vector<Grade>; //类型别名
 
 // 第二层的分解
-extern double score(Grade& g);
+extern double score(const Grade& g);
 void computeSort(CourseGrade& cg)
 {
     print("Processing all student grades... \n");
