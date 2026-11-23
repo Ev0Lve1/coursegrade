@@ -7,10 +7,15 @@
 // CourseGrade calculation using a top-down, stepwise refinement approach
 
 #include <vector>
-#include <string>
-
 using std::vector;
+
+#include <string>
 using std::string;
+
+#include <print>
+using std::print;
+
+#include <stdexcept>
 
 // 顶层分解
 struct Grade; //类型声明
@@ -20,13 +25,19 @@ extern void read(CourseGrade& cg);
 extern void computeSort(CourseGrade& cg);
 extern void print(CourseGrade& cg);
 
+// 第1次重构，添加错误处理
 int main()
 {
     CourseGrade courseGrade;
-
-    read(courseGrade);
-    computeSort(courseGrade);
-    print(courseGrade);
+    try {
+        read(courseGrade);
+        computeSort(courseGrade);
+        print(courseGrade);
+    } catch (const std::exception& e) {
+        print("error: {}\n", e.what());
+    } catch (...) {
+        print("Other error!\n");
+    }
 
     return 0;
 }
