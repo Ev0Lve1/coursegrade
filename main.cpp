@@ -9,22 +9,7 @@ import std;
 import cg;
 import cg.input;
 import cg.process;
-
-using std::vector;
-using std::string;
-using std::print;
-using std::istream;
-using std::ifstream;
-using std::istringstream;
-using std::ranges::stable_sort;
-
-using std::exception;
-using std::runtime_error;
-using std::domain_error;
-using std::invalid_argument;
-
-//输出暂时由本文件实现。
-extern void print(CourseGrade& cg);
+import cg.output;
 
 // 第1次重构，添加错误处理
 int main()
@@ -34,23 +19,13 @@ int main()
         read(courseGrade);
         computeSort(courseGrade);
         print(courseGrade);
-    } catch (const exception& e) {
-        print("error: {}\n", e.what());
+    } catch (const std::exception& e) {   //exception名字仍然在 std 命名空间里
+        std::print("error: {}\n", e.what());
     } catch (...) {
-        print("Other error!\n");
+        std::print("Other error!\n");
     }
 
     return 0;
-}
-
-
-void print(CourseGrade& cg)
-{
-    print("Course: {}\nCredit: {}\n", "software construction and implementation", 5);
-    print("name      total\n");
-    for(auto &g: cg){
-        print("{:<10}{:<.1f}\n", g.name, g.total);
-    }
 }
 
 
