@@ -1,10 +1,10 @@
-#pragma once
-
+export module median;
+import std;
 // 第四层的分解
-template<typename T>
+export template<typename T>
 concept Numeric = std::integral<T> || std::floating_point<T>;
 
-template<std::ranges::forward_range R>
+export template<std::ranges::forward_range R>
     requires Numeric<std::ranges::range_value_t<R>>
 double median(R&& data)
 {

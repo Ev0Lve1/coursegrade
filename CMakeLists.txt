@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 4.4.3)
 
+set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
+set(CMAKE_CXX_MODULE_STD ON)
 function(_add_executable target)
     add_executable(${target})
 endfunction()
@@ -17,13 +19,18 @@ target_sources(coursegrade
         read.cpp
         computesort.cpp
         print.cpp
-        readgrade.cpp
         score.cpp
-        median.hpp
+        readgrade.cpp
         coursegrade.dat
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
-
+        read.cppm
+        computesort.cppm
+        print.cppm
+        score.cppm
+        readgrade.cppm
+        coursegrade.cppm
+        median.cppm
 )
 
 # Deployment settings

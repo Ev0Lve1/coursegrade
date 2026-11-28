@@ -6,26 +6,12 @@
 
 // CourseGrade calculation using a top-down, stepwise refinement approach
 
-#include <vector>
-using std::vector;
+import std;
+import coursegrade;
+import read;
+import computesort;
+import print;
 
-#include <string>
-using std::string;
-
-#include <print>
-using std::print;
-
-#include <stdexcept>
-
-// 顶层分解
-struct Grade; //类型声明
-using CourseGrade = vector<Grade>; //类型别名
-
-extern void read(CourseGrade& cg);
-extern void computeSort(CourseGrade& cg);
-extern void print(CourseGrade& cg);
-
-// 第1次重构，添加错误处理
 int main()
 {
     CourseGrade courseGrade;
@@ -34,19 +20,9 @@ int main()
         computeSort(courseGrade);
         print(courseGrade);
     } catch (const std::exception& e) {
-        print("error: {}\n", e.what());
+        std::print("error: {}\n", e.what());
     } catch (...) {
-        print("Other error!\n");
+        std::print("Other error!\n");
     }
-
     return 0;
 }
-
-struct Grade //类型定义
-{
-    string name;
-    double midterm;
-    double final;
-    vector<double> homework;
-    double total; //总成绩，该数据成员可声明，也可不用声明
-};
