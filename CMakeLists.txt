@@ -17,10 +17,12 @@ target_compile_features(coursegrade PRIVATE cxx_std_23)
 target_sources(coursegrade
     PRIVATE
         main.cpp
+        input.cpp
         coursegrade.dat
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
         coursegrade.cppm
+        input.cppm
 )
 
 # Deployment settings
