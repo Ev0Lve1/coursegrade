@@ -5,39 +5,21 @@
 // SPDX-FileCopyrightText: 2026 FreeTech <open-src@qq.com>
 
 // CourseGrade calculation using a top-down, stepwise refinement approach
+import std;
+import cg;
 
-#include <vector>
 using std::vector;
-
-#include <string>
 using std::string;
-
-#include <print>
 using std::print;
-
-#include <istream>
 using std::istream;
-
-#include <fstream>
 using std::ifstream;
-
-#include <sstream>
 using std::istringstream;
-
-#include <algorithm>
 using std::ranges::stable_sort;
 
-#include <ranges>
-#include <numeric>
-#include <exception>
 using std::exception;
 using std::runtime_error;
 using std::domain_error;
 using std::invalid_argument;
-
-//顶层分解
-struct Grade; //类型声明
-using CourseGrade = vector<Grade>; //类型别名
 
 extern void read(CourseGrade& cg);
 extern void computeSort(CourseGrade& cg);
@@ -60,14 +42,6 @@ int main()
     return 0;
 }
 
-struct Grade //类型定义
-{
-    string name;
-    double midterm;
-    double final;
-    vector<double> homework;
-    double total; //总成绩，该数据成员可声明，也可不用声明
-};
 
 // 第二层分解，添加错误检测
 extern istream& operator>>(istream& is, Grade& g);

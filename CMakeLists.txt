@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 4.4.3)
 
+# https://github.com/Kitware/CMake/blob/v4.4.3/Help/dev/experimental.rst
+set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
+set(CMAKE_CXX_MODULE_STD ON)
 function(_add_executable target)
     add_executable(${target})
 endfunction()
@@ -17,6 +20,7 @@ target_sources(coursegrade
         coursegrade.dat
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
+        coursegrade.cppm
 )
 
 # Deployment settings
@@ -26,7 +30,6 @@ install(TARGETS coursegrade
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-
 
 
 
