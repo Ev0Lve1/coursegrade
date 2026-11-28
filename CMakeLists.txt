@@ -18,11 +18,13 @@ target_sources(coursegrade
     PRIVATE
         main.cpp
         input.cpp
+        process.cpp
         coursegrade.dat
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
         coursegrade.cppm
         input.cppm
+        process.cppm
 )
 
 # Deployment settings
