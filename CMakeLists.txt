@@ -11,18 +11,20 @@ project(coursegrade VERSION 0.1 LANGUAGES CXX)
 
 _add_executable(coursegrade)
 
-target_compile_features(coursegrade PRIVATE cxx_std_23)
+target_compile_features(coursegrade PRIVATE cxx_std_26)
 
 # C++ Modules support
 target_sources(coursegrade
     PRIVATE
         main.cpp
         input.cpp
+        median.cpp
         coursegrade.dat
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
         coursegrade.cppm
         input.cppm
+        median.cppm
 )
 
 # Deployment settings

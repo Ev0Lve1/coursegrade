@@ -3,6 +3,7 @@ module cg.input;
 
 import std;
 import cg;
+import cg.median;
 
 using std::ifstream;
 using std::invalid_argument;
@@ -37,7 +38,6 @@ istream& operator>>(istream& is, Grade& g)
     return is;
 }
 
-
 // 第二层分解，添加错误检测
 void read(CourseGrade& cg)
 {
@@ -64,4 +64,23 @@ void read(CourseGrade& cg)
         print("Reading done!\n\n");  // 读取完毕则打印
     }
 }
+void computeSort(CourseGrade& cg)
+{
+    print("Processing all student grades... \n");
+    for(auto& g: cg){
+        g.total = score(g);  //假定能够进行score(g)操作
+    }
+    std::ranges::stable_sort(cg, [](auto& g1, auto& g2){
+        return g1.total <= g2.total;
+    });
+    print("Processing done!\n\n");
+}
 
+void print(CourseGrade& cg)
+{
+    print("Course: {}\nCredit: {}\n", "software construction and implementation", 5);
+    print("name      total\n");
+    for(auto &g: cg){
+        print("{:<10}{:<.1f}\n", g.name, g.total);
+    }
+}
