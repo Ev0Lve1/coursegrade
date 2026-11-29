@@ -20,7 +20,7 @@ using std::runtime_error;
 using std::domain_error;
 using std::invalid_argument;
 
-// 成绩处理和输出暂时由本文件实现。
+
 
 // 第1次重构，添加错误处理
 int main()
@@ -38,6 +38,7 @@ int main()
 
     return 0;
 }
+
 
 
 
